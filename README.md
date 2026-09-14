@@ -1,3 +1,6 @@
+> [!NOTE]
+> This is a selfish modification of SilentSDDM. Welcome to my world!
+
 > [!WARNING]
 > This theme requires **SDDM v0.21.0 or newer**. Make sure your distro provides the correct version before installing.
 
@@ -75,9 +78,11 @@ https://github.com/user-attachments/assets/c90799f7-52bb-4c90-90db-4890281991c1
 - qt6-imageformats
 
 # Installation
+
 [`Install script`](#Install-script) [`AUR packages`](#AUR-packages-for-arch) [`GURU package`](#GURU-package-for-gentoo) [`NixOS flake`](#NixOS-flake) [`Manual installation`](#Manual-installation) [`Pling/KDE Store`](#plingkde-store)
 
 ## Install script
+
 Just clone the repo and run the script:
 
 ```bash
@@ -88,17 +93,23 @@ git clone -b main --depth=1 https://github.com/uiriansan/SilentSDDM && cd Silent
 > Make sure to test the theme before rebooting by running `./test.sh`, otherwise you might end up with a broken login screen. Refer to the [snippets page](https://github.com/uiriansan/SilentSDDM/wiki/Snippets) if something goes wrong and [open an issue](https://github.com/uiriansan/SilentSDDM/issues/new/choose) if you don't find the solution there.
 
 ## AUR packages for Arch
+
 If you run Arch Linux, consider installing one of the AUR packages:
 
 ##### [`Stable version`](https://aur.archlinux.org/packages/sddm-silent-theme):
+
 ```bash
 yay -S sddm-silent-theme
 ```
+
 ##### [`Git version`](https://aur.archlinux.org/packages/sddm-silent-theme-git):
+
 ```bash
 yay -S sddm-silent-theme-git
 ```
+
 Then, replace the current theme and set the environment variables in `/etc/sddm.conf`:
+
 ```
 sudoedit /etc/sddm.conf
 ```
@@ -114,18 +125,23 @@ GreeterEnvironment=QML2_IMPORT_PATH=/usr/share/sddm/themes/silent/components/,QT
 [Theme]
 Current=silent
 ```
+
 Finally, test the theme to make sure everything is working:
+
 ```bash
 cd /usr/share/sddm/themes/silent/
 ./test.sh
 ```
+
 > [!IMPORTANT]
 > Refer to the [snippets page](https://github.com/uiriansan/SilentSDDM/wiki/Snippets) if something goes wrong and [open an issue](https://github.com/uiriansan/SilentSDDM/issues/new/choose) if you don't find the solution there.
 
 ## GURU package for Gentoo
+
 If you run Gentoo linux, consider installing the GURU package
 
 1. Enable the GURU repository
+
 ```bash
 emerge -av eselect-repository
 eselect repository enable guru
@@ -133,6 +149,7 @@ emaint sync -r guru
 ```
 
 2. Unmask the required packages. Add this to your packages.accept_keywords:
+
 ```
 # for the git version use
 # x11-misc/silent-sddm-theme **
@@ -141,11 +158,13 @@ media-fonts/redhat ~amd64
 ```
 
 3. Install SilentSDDM
+
 ```bash
 emerge -av x11-misc/silent-sddm-theme
 ```
 
 4. Add the following to /etc/sddm.conf and restart SDDM
+
 ```
 [General]
 InputMethod=qtvirtualkeyboard
@@ -155,7 +174,9 @@ Current=silent
 ```
 
 ## NixOS flake
+
 For NixOS with flakes enabled, first include this flake into your flake inputs:
+
 ```nix
 inputs = {
    silentSDDM = {
@@ -166,6 +187,7 @@ inputs = {
 ```
 
 Next, import the default nixosModule and set the enable option
+
 ```nix
 {
   inputs,
@@ -185,11 +207,13 @@ You may now run the `test-sddm-silent` executable for testing.
 For further configuration read the [module](./nix/module.nix) option descriptions and examples.
 
 > [!NOTE]
-> Since the module adds extra dependencies to SDDM, 
+> Since the module adds extra dependencies to SDDM,
 > you may need to restart for the theme to work correctly.
 
 ### Local development and testing under nix
+
 First git clone the repository and cd into the resulting directory
+
 ```bash
 git clone https://github.com/uiriansan/SilentSDDM.git
 cd SilentSDDM/
@@ -234,21 +258,26 @@ sudo zypper install sddm-qt6 libQt6Svg6 qt6-virtualkeyboard qt6-virtualkeyboard-
 ```
 
 ### 2. Clone this repo:
+
 ```bash
 git clone -b main --depth=1 https://github.com/uiriansan/SilentSDDM
 cd SilentSDDM/
 ```
+
 > [!NOTE]
 > You can also get the compressed files from the [latest release](https://github.com/uiriansan/SilentSDDM/releases/latest).
 
 ### 3. Test the theme to make sure you have all dependencies:
+
 ```bash
 ./test.sh
 ```
+
 > [!IMPORTANT]
 > Refer to the [snippets page](https://github.com/uiriansan/SilentSDDM/wiki/Snippets) if something goes wrong and [open an issue](https://github.com/uiriansan/SilentSDDM/issues/new/choose) if you don't find the solution there.
 
 ### 4. Copy the theme to `/usr/share/sddm/themes/`:
+
 ```bash
 cd SilentSDDM/
 sudo mkdir -p /usr/share/sddm/themes/silent
@@ -256,11 +285,13 @@ sudo cp -rf . /usr/share/sddm/themes/silent/
 ```
 
 ### 5. Install the fonts:
+
 ```bash
 sudo cp -r /usr/share/sddm/themes/silent/fonts/* /usr/share/fonts/
 ```
 
 ### 6. Replace the current theme and set the environment variables in `/etc/sddm.conf`:
+
 ```bash
 sudoedit /etc/sddm.conf
 ```
@@ -276,6 +307,7 @@ Current=silent
 ```
 
 ## Pling/KDE Store
+
 The theme is also available in [Planet Linux'ing Groups](https://www.pling.com/p/2298627/) & [KDE Store](https://store.kde.org/p/2298627).
 
 # Customizing
