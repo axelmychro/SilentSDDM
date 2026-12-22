@@ -182,7 +182,7 @@ in
     systemd.services.display-manager.enable = true;
     services.displayManager.sddm = {
       wayland = cfg.wayland;
-      enable = true;
+      enable = lib.mkDefault true;
       package = lib.mkDefault pkgs.kdePackages.sddm;
       theme = "silent";
       # requires reboot to take effect
