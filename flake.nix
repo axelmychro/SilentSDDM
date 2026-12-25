@@ -1,6 +1,6 @@
 {
   description = "A very customizable SDDM theme that actually looks good";
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
   outputs =
     {
