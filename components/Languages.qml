@@ -228,7 +228,7 @@ QtObject {
             "label": "繁體中文",
             "kb_code": "zh_TW"
         }
-        // FIXME: Missing layout for "zh_HK" (HongKong Chinese). This might be yet another SDDM bug.
+    // FIXME: Missing layout for "zh_HK" (HongKong Chinese). This might be yet another SDDM bug.
     }
 
     function getKBCodeFor(country) {

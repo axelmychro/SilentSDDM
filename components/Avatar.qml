@@ -147,7 +147,7 @@ Rectangle {
             delay: 300
             y: -height - 10
             x: (parent.width - width) / 2
-            
+
             contentItem: Text {
                 id: tooltipTextElement
                 font.family: Config.tooltipsFontFamily

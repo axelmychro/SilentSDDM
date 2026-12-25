@@ -33,11 +33,11 @@ Item {
     property bool foundUsers: userModel.count > 0
 
     property int computedInputMethodHintsOnly: {
-		if(Config.virtualKeyboardRestrictInput === "digits") {
-			return Qt.ImhDigitsOnly;
-		} else {
-			return Qt.ImhNone;
-		}
+        if (Config.virtualKeyboardRestrictInput === "digits") {
+            return Qt.ImhDigitsOnly;
+        } else {
+            return Qt.ImhNone;
+        }
     }
 
     // Login info

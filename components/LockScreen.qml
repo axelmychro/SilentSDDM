@@ -6,7 +6,7 @@ import QtQuick.Controls
 
 Item {
     id: lockScreen
-    signal loginRequested (key_text: string, shift: bool)
+    signal loginRequested(key_text: string, shift: bool)
 
     // TODO: Support for weather info?
     ColumnLayout {

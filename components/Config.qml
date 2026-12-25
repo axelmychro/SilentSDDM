@@ -115,7 +115,7 @@ QtObject {
     property int passwordInputBorderRadiusRight: config.intValue("LoginScreen.LoginArea.PasswordInput/border-radius-right") // @desc:Right border radius of the password field.
     property int passwordInputMarginTop: config.intValue("LoginScreen.LoginArea.PasswordInput/margin-top") // @desc:Distance of the password field/login button from the username.
     property string passwordInputMaskedCharacter: config.stringValue("LoginScreen.LoginArea.PasswordInput/masked-character") || "●" // @desc:Customized masked character of the password.
-    
+
     // [LoginScreen.LoginArea.LoginButton]
     property color loginButtonBackgroundColor: config.stringValue("LoginScreen.LoginArea.LoginButton/background-color") || "#FFFFFF" // @desc:Background color of the login button.
     property real loginButtonBackgroundOpacity: config.realValue("LoginScreen.LoginArea.LoginButton/background-opacity") // @possible:0.0 ≤ R ≤ 1.0 @desc:Opacity of the background of the login button.
@@ -282,7 +282,7 @@ QtObject {
     // [User.*]
     property var usersOptions: ({
         // @UserOption:preferred-session @type:string @desc:Set the name of the preferred session for this user. The session will be selected automatically when the user is changed.<br/><strong>Example:</strong><br/>preferred-session = "Hyprland (uwsm-managed)"
-    })
+        })
 
     Component.onCompleted: {
         // Parse users options:
@@ -290,7 +290,7 @@ QtObject {
             if (header.startsWith("User.")) {
                 const usernameIndex = header.indexOf(".") + 1;
                 const optionIndex = header.indexOf("/") + 1;
-                
+
                 const username = header.slice(usernameIndex, optionIndex - 1);
                 const option = header.substring(optionIndex).trim();
 

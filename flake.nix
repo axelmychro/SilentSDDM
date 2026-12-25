@@ -24,6 +24,14 @@
           deadnix.enable = true;
           nixfmt.enable = true;
           statix.enable = true;
+
+          qmlformat = {
+            enable = true;
+            name = "qmlformat";
+            entry = "${pkgs.kdePackages.qtdeclarative}/bin/qmlformat -i";
+            types_or = [ "file" ];
+            files = "\\.qml$";
+          };
         };
       };
       devShells.${system_architecture}.default =
@@ -32,7 +40,9 @@
         in
         pkgs.mkShell {
           inherit shellHook;
-          buildInputs = enabledPackages;
+          packages = enabledPackages ++ [
+            pkgs.kdePackages.qtdeclarative
+          ];
         };
 
       nixosModules.default = ./nix/module.nix;
