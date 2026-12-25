@@ -1,5 +1,5 @@
-{stdenv, ...}:
-stdenv.mkDerivation (finalAttrs: {
+{ stdenv, ... }:
+stdenv.mkDerivation {
   pname = "fonts";
   version = "dummy";
 
@@ -14,4 +14,4 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm644 $src/redhat-vf/*.ttf -t $out/share/fonts/truetype
     runHook postInstall
   '';
-})
+}

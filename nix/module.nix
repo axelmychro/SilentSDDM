@@ -6,14 +6,11 @@
 }:
 let
   inherit (lib)
-    map
     pipe
     flatten
     flip
     elem
     assertMsg
-    ;
-  inherit (lib)
     mkIf
     mkEnableOption
     mkOption
@@ -37,7 +34,7 @@ let
 
   users = attrNames config.users.users;
   configs = pipe (listFilesRecursive ../configs) [
-    (map builtins.baseNameOf)
+    (map baseNameOf)
     (map (removeSuffix ".conf"))
   ];
 
@@ -162,8 +159,8 @@ in
         ))
         (mapAttrs (
           user: icon: [
-            "f+ /var/lib/AccountsService/users/${user}  0600 root root -  [User]\\nIcon=/var/lib/AccountsService/icons/${user}\\n"
-            "L+ /var/lib/AccountsService/icons/${user}  -    -    -    -  ${icon}"
+            "f+ /var/inputs.lib/AccountsService/users/${user}  0600 root root -  [User]\\nIcon=/var/inputs.lib/AccountsService/icons/${user}\\n"
+            "L+ /var/inputs.lib/AccountsService/icons/${user}  -    -    -    -  ${icon}"
           ]
         ))
         attrValues
@@ -181,7 +178,7 @@ in
     qt.enable = true;
     systemd.services.display-manager.enable = true;
     services.displayManager.sddm = {
-      wayland = cfg.wayland;
+      inherit (cfg) wayland;
       enable = lib.mkDefault true;
       package = lib.mkDefault pkgs.kdePackages.sddm;
       theme = "silent";

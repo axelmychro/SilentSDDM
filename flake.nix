@@ -1,33 +1,51 @@
 {
   description = "A very customizable SDDM theme that actually looks good";
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    git-hooks.url = "github:cachix/git-hooks.nix";
+  };
 
   outputs =
     {
       self,
-      nixpkgs,
-    }:
+      ...
+    }@inputs:
     let
-      inherit (nixpkgs) lib legacyPackages;
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-      ];
-      forAllSystems = fn: lib.genAttrs systems (system: fn legacyPackages.${system});
+      system_architecture = "x86_64-linux";
+      pkgs = inputs.nixpkgs.legacyPackages.${system_architecture};
     in
     {
+      formatter.${system_architecture} = self.checks.${system_architecture}.pre-commit-check.formatter;
+      # Run the hooks in a sandbox with `nix flake check`.
+      # Read-only filesystem and no internet access.
+      checks.${system_architecture}.pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
+        src = ./.;
+        hooks = {
+          deadnix.enable = true;
+          nixfmt.enable = true;
+          statix.enable = true;
+        };
+      };
+      devShells.${system_architecture}.default =
+        let
+          inherit (self.checks.${system_architecture}.pre-commit-check) shellHook enabledPackages;
+        in
+        pkgs.mkShell {
+          inherit shellHook;
+          buildInputs = enabledPackages;
+        };
+
       nixosModules.default = ./nix/module.nix;
 
-      packages = forAllSystems (pkgs: rec {
+      packages.${system_architecture} = rec {
         # you may test these themes with `nix run .#default.test`
-        # similiarly `nix run .#example.test` will work too
-        default = pkgs.callPackage ./default.nix {
+        # similarly `nix run .#example.test` will work too
+        default = pkgs.callPackage ./nix/package.nix {
           # accurate versioning based on git rev for non tagged releases
           gitRev = self.rev or self.dirtyRev or "unknown";
         };
 
-        # here to not break the old test package
-        test = default.test;
+        inherit (default) test;
 
         # NOTE
         # please use the nixosModule instead
@@ -61,6 +79,6 @@
               };
             };
           };
-      });
+      };
     };
 }
