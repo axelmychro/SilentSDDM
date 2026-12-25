@@ -56,7 +56,7 @@ in
 
     theme = mkOption {
       type = enum configs;
-      default = "rei";
+      default = "amiya";
       example = "ken";
       description = "the builtin theme to use";
     };
