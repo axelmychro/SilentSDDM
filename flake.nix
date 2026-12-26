@@ -1,51 +1,26 @@
 {
   description = "A very customizable SDDM theme that actually looks good";
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     git-hooks.url = "github:cachix/git-hooks.nix";
   };
 
   outputs =
-    {
-      self,
-      ...
-    }@inputs:
+    { self, ... }@inputs:
     let
       system_architecture = "x86_64-linux";
       pkgs = inputs.nixpkgs.legacyPackages.${system_architecture};
     in
     {
-      formatter.${system_architecture} = self.checks.${system_architecture}.pre-commit-check.formatter;
-      # Run the hooks in a sandbox with `nix flake check`.
-      # Read-only filesystem and no internet access.
-      checks.${system_architecture}.pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
-        src = ./.;
-        hooks = {
-          deadnix.enable = true;
-          nixfmt.enable = true;
-          statix.enable = true;
-
-          qmlformat = {
-            enable = true;
-            name = "qmlformat";
-            entry = "${pkgs.kdePackages.qtdeclarative}/bin/qmlformat -i";
-            types_or = [ "file" ];
-            files = "\\.qml$";
-          };
-        };
-      };
-      devShells.${system_architecture}.default =
+      nixosModules =
         let
-          inherit (self.checks.${system_architecture}.pre-commit-check) shellHook enabledPackages;
+          akdm = ./nix/module.nix;
         in
-        pkgs.mkShell {
-          inherit shellHook;
-          packages = enabledPackages ++ [
-            pkgs.kdePackages.qtdeclarative
-          ];
+        {
+          inherit akdm;
+          default = akdm;
         };
-
-      nixosModules.default = ./nix/module.nix;
 
       packages.${system_architecture} = rec {
         # you may test these themes with `nix run .#default.test`
@@ -90,5 +65,42 @@
             };
           };
       };
+
+      ###############
+      #### DEVEL ####
+      ###############
+
+      # Run the hooks with `nix fmt`.
+      formatter.${system_architecture} = self.checks.${system_architecture}.pre-commit-check.formatter;
+      # Run the hooks in a sandbox with `nix flake check`.
+      checks.${system_architecture}.pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
+        src = ./.;
+        hooks = {
+          deadnix.enable = true;
+          nixfmt.enable = true;
+          statix.enable = true;
+
+          qmlformat = {
+            enable = true;
+            name = "qmlformat";
+            entry = "${pkgs.kdePackages.qtdeclarative}/bin/qmlformat -i";
+            types_or = [ "file" ];
+            files = "\\.qml$";
+          };
+        };
+      };
+      # Enter a development shell with `nix develop`.
+      # The hooks will be installed automatically.
+      # Or run pre-commit manually with `nix develop -c pre-commit run --all-files`
+      devShells.${system_architecture}.default =
+        let
+          inherit (self.checks.${system_architecture}.pre-commit-check) shellHook enabledPackages;
+        in
+        pkgs.mkShell {
+          inherit shellHook;
+          packages = enabledPackages ++ [
+            pkgs.kdePackages.qtdeclarative
+          ];
+        };
     };
 }
